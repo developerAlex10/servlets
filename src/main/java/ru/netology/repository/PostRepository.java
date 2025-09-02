@@ -43,9 +43,10 @@ public class PostRepository {
     }
 
     public void removeById(long id) {
-        if (!posts.containsKey(id)) {
+        if (posts.containsKey(id)) {
+            posts.remove(id);
+        } else {
             throw new NotFoundException("Post with id " + id + " not found");
         }
-        posts.remove(id);
     }
 }

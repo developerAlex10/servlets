@@ -47,16 +47,9 @@ public class PostController {
         }
     }
 
-    public void removeById(long id, HttpServletResponse response) throws IOException {
-        try {
-            service.removeById(id);
-            response.setStatus(HttpServletResponse.SC_OK);
-            response.getWriter().print("{\"message\": \"Post deleted successfully\"}");
-        } catch (NotFoundException e) {
-            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-            response.getWriter().print("{\"error\": \"" + e.getMessage() + "\"}");
-        } catch (IOException e) {
-            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-        }
+    public void removeById(long id, HttpServletResponse response) {
+        response.setContentType(APPLICATION_JSON);
+        service.removeById(id);
+        response.setStatus(HttpServletResponse.SC_OK);
     }
 }
