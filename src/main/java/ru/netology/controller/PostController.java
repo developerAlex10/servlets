@@ -47,9 +47,14 @@ public class PostController {
         }
     }
 
-    public void removeById(long id, HttpServletResponse response) {
-        response.setContentType(APPLICATION_JSON);
-        service.removeById(id);
-        response.setStatus(HttpServletResponse.SC_OK);
+    public void removeById(long id, HttpServletResponse response) throws IOException {
+        try {
+            response.setContentType(APPLICATION_JSON);
+            service.removeById(id);
+            response.setStatus(HttpServletResponse.SC_OK);
+        } catch (NotFoundException e) {
+            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            response.getWriter().print("{\"error\": \"" + e.getMessage() + "\"}");
+        }
     }
 }
