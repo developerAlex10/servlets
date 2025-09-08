@@ -15,9 +15,9 @@ public class MainServlet extends HttpServlet {
     public static final String API_POSTS = "/api/posts";
     public static final String API_POSTS_ID = "/api/posts/\\d+";
     public static final String STR = "/";
-    public static final String GET_METHOD = "GET";
-    public static final String POST_METHOD = "POST";
-    public static final String DELETE_METHOD = "DELETE";
+    public static final String GET = "GET";
+    public static final String POST = "POST";
+    public static final String DELETE = "DELETE";
     private PostController controller;
 
     @Override
@@ -33,20 +33,19 @@ public class MainServlet extends HttpServlet {
             final var path = req.getRequestURI();
             final var method = req.getMethod();
 
-
-            if (method.equals(GET_METHOD) && path.equals(API_POSTS)) {
+            if (method.equals(GET) && path.equals(API_POSTS)) {
                 controller.all(response);
                 return;
             }
-            if (method.equals(GET_METHOD) && path.matches(API_POSTS_ID)) {
+            if (method.equals(GET) && path.matches(API_POSTS_ID)) {
                 final var id = Long.parseLong(path.substring(path.lastIndexOf(STR) + 1));
                 controller.getById(id, response);
                 return;
             }
-            if (method.equals(POST_METHOD) && path.equals(API_POSTS)) {
+            if (method.equals(POST) && path.equals(API_POSTS)) {
                 controller.save(req.getReader(), response);
             }
-            if (method.equals(DELETE_METHOD) && path.matches(API_POSTS_ID)) {
+            if (method.equals(DELETE) && path.matches(API_POSTS_ID)) {
                 final var id = Long.parseLong(path.substring(path.lastIndexOf(STR) + 1));
                 controller.removeById(id, response);
             }
